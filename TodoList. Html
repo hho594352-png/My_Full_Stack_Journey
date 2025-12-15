@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>todo</title>
+</head>
+
+<body>
+
+    <h1>Todo List</h1>
+    <ul id="todoList"></ul>
+
+    <input id="input" type="text">
+    <button id="addTask">Submit</button>
+
+    <h2>Completed</h2>
+    <ul id="doneTask"></ul>
+
+    <script>
+        let todoList = document.getElementById('todoList');
+        let doneTask = document.getElementById('doneTask');
+        let input = document.getElementById('input');
+        let addTask = document.getElementById('addTask');
+
+        let list = [];
+
+        addTask.addEventListener("click", () => {
+            if (input.value.trim() !== "") {
+
+                list.push(input.value);
+                let id = list.length - 1; // 🔥 this is what you wanted
+
+                todoList.innerHTML += `
+                    <li id="item-${id}">
+                        <button onclick="completed(${id})">
+                            ${input.value}
+                        </button>
+                    </li>
+                `;
+
+                input.value = "";
+            }
+        });
+
+        function completed(id) {
+            doneTask.innerHTML += `<li>${list[id]}</li>`;
+
+            // remove from todo list
+            document.getElementById(`item-${id}`).remove();
+        }
+    </script>
+
+</body>
+</html>
